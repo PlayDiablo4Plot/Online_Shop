@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for i in all_products %}
+        <p>{{ i.title }}</p>
+        <p>{{ i.price }}</p>
+        <p>{{ i.category_id.category_name }}</p>
+        <p>{{ i.seller_id.username }}</p>
+
+        {% for img in i.productimages_set.all %}
+            {% if img.is_main %}
+                <img src="{{ img.image.url }}" width="150">
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+</body>
+</html>
