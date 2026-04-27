@@ -47,6 +47,10 @@ def get_all_products(request):
     return render(request, 'all_products.html', {'all_products': all_products})
 
 
+def test():
+    print('Hello World')
+
+
 
 ####################################################################################################
 # Альтернативный споспоб
